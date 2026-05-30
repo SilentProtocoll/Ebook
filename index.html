@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Virada de Chave — Ebook Completo</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores - Paleta Premium, Feminina e Sofisticada */
+        :root {
+            --primary: #8E5A4E;       /* Terracota / Vinho Suave */
+            --secondary: #C39B8B;     /* Rosa Queimado / Nude */
+            --bg-light: #FAF6F0;      /* Areia / Off-white Quente */
+            --bg-card: #FFFFFF;       /* Branco Puro para blocos */
+            --text-dark: #2C2C2C;     /* Grafite Escuro para excelente legibilidade */
+            --text-muted: #6B625E;    /* Marrom Acinzentado para detalhes */
+            --border-color: #EFEAE2;  /* Divisórias suaves */
+            --accent: #D4A373;        /* Dourado Queimado */
+        }
+
+        /* Reset e Configurações Globais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Barra de Progresso de Leitura */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* Layout Container */
+        .wrapper {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Sidebar de Navegação (Menu Esquerdo) */
+        .sidebar {
+            width: 320px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            padding: 40px 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sidebar-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            background-color: var(--bg-light);
+            color: var(--primary);
+            font-weight: 600;
+            padding-left: 20px;
+        }
+
+        /* Área do Conteúdo Principal */
+        .content-area {
+            flex: 1;
+            padding: 60px 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Estilização Geral do Texto */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 32px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-top: 60px;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin-top: 36px;
+            color: var(--text-dark);
+        }
+
+        /* Regra rígida do prompt: parágrafos curtos, máximo 4 linhas */
+        p {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            max-width: 100%;
+        }
+
+        p.quote-impact {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 24px;
+            color: var(--primary);
+            line-height: 1.4;
+            text-align: center;
+            margin: 40px auto;
+            max-width: 80%;
+            border-left: none;
+            padding: 0;
+        }
+
+        /* Caixa de Destaque / Exercícios Práticos */
+        .exercise-box {
+            background-color: var(--bg-card);
+            border-left: 4px solid var(--secondary);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 20px rgba(142, 90, 78, 0.04);
+        }
+
+        .exercise-box h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        /* Imagens e Estilo Visual Feminino */
+        .image-placeholder {
+            width: 100%;
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Diálogos Reais */
+        .dialogue-container {
+            background-color: #FAF6F0;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            border: 1px dashed var(--secondary);
+        }
+
+        .dialogue-line {
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .dialogue-line strong {
+            color: var(--primary);
+        }
+
+        /* Listas Modernas */
+        ul, ol {
+            margin-bottom: 24px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        /* Scripts de Mensagens Prontas */
+        .script-box {
+            background-color: #FFFDFB;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            color: var(--text-dark);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .script-box .script-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none; /* Em telas menores, esconde sidebar lateral simples */
+            }
+            .content-area {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Progresso superior -->
+    <div id="progress-bar"></div>
+
+    <div class="wrapper">
+        
+        <!-- Menu Lateral Inteligente (Sumário) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Virada de Chave</h1>
+                <p>Método Prático</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#boas-vindas">Página de Boas-Vindas</a></li>
+                <li class="nav-item"><a href="#introducao">Introdução: Erros Comuns</a></li>
+                <li class="nav-item"><a href="#capitulo1">Cap. 1: Silêncio Estratégico</a></li>
+                <li class="nav-item"><a href="#capitulo2">Cap. 2: Gatilho da Saudade</a></li>
+                <li class="nav-item"><a href="#capitulo3">Cap. 3: A Mensagem Certa</a></li>
+                <li class="nav-item"><a href="#capitulo4">Cap. 4: O Contato Presencial</a></li>
+                <li class="nav-item"><a href="#capitulo5">Cap. 5: Mantendo a Atração</a></li>
+                <li class="nav-item"><a href="#bonus">Bônus: Scripts Prontos</a></li>
+                <li class="nav-item"><a href="#conclusao">Conclusão: Sua Virada</a></li>
+            </ul>
+        </aside>
+
+        <!-- Corpo do Livro -->
+        <main class="content-area">
+
+            <!-- PÁGINA DE BOAS-VINDAS -->
+            <section id="boas-vindas">
+                <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&q=80&w=1000');"></div>
+                
+                <h2>Bem-vinda à sua maior virada de consciência</h2>
+                
+                <p>Puxe uma cadeira confortável, respire fundo e prepare-se para olhar a sua história por uma nova janela.</p>
+                <p>Sei exatamente o que trouxe você até esta leitura: o aperto no peito, a mente inquieta e aquela vontade quase incontrolável de olhar a tela do celular a cada cinco minutos esperando um sinal.</p>
+                <p>Quero te dizer, antes de mais nada, que você tomou a decisão mais madura e inteligente possível ao escolher ler este método em vez de agir por impulso.</p>
+                <p>Muitas vezes, quando nos sentimos prestes a perder quem amamos, nosso instinto biológico nos empurra para ações desesperadas que apenas aceleram o distanciamento do outro.</p>
+                <p>Aqui, nós não vamos trabalhar com joguinhos mentais infantis ou manipulações baratas que não duram mais de duas semanas.</p>
+                <p>O foco deste livro é a psicologia comportamental séria, traduzida de forma leve, direta e prática para a sua realidade.</p>
+                <p>Você vai compreender exatamente como funciona o fluxo de atração na mente masculina, decifrando por que ele recuou e como recuperar sua presença de forma magnética.</p>
+                <p>Para aproveitar este e-book ao máximo, leia um capítulo de cada vez e dê a si mesma o tempo necessário para absorver as lições antes de colocar as técnicas em prática.</p>
+                <p>Não pule etapas: cada dia do processo de silêncio e cada mudança na sua rotina de comunicação têm uma razão psicológica exata para existir.</p>
+                <p>Use os exercícios propostos no final de cada capítulo para ancorar seus novos comportamentos na sua rotina diária.</p>
+                <p>Lembre-se: reconquistar o interesse de um homem que se afastou não é sobre implorar atenção, mas sobre fazer ele se lembrar do valor que você já possui.</p>
+                <p>Estou aqui do seu lado nesta jornada, conversando como aquela amiga que quer ver você forte, segura e muito desejada.</p>
+                <p>A sua virada de chave emocional começa no exato momento em que você decide retomar o controle das suas reações.</p>
+            </section>
+
+            <!-- INTRODUÇÃO -->
+            <section id="introducao">
+                <h2>Introdução: Por que você está errando sem saber</h2>
+                
+                <p class="quote-impact">"O erro não está em sentir intensamente, mas em deixar que o desespero guie os seus passos na direção de quem escolheu recuar."</p>
+
+                <p>Quando o homem que nos interessa começa a demonstrar frieza, nosso cérebro entra em um estado primitivo de alerta e pânico imediato.</p>
+                <p>Esse pânico faz com que tentemos consertar a situação o mais rápido possível, usando os mesmos caminhos que, na verdade, só pioram o cenário.</p>
+                <p>Vamos analisar os cinco erros mais comuns cometidos após um afastamento, entendendo por que eles parecem certos na hora e por que afastam de verdade.</p>
+
+                <h3>Erro 1: Mandar mensagem em excesso</h3>
+                <p>Quando ele demora para responder, sua mente cria cenários terríveis, te levando a enviar mais mensagens para manter a conversa viva a qualquer custo.</p>
+                <p>Você envia piadas, vídeos bobos, compartilha detalhes do seu dia ou pergunta se aconteceu alguma coisa errada.</p>
+                <p>Na sua cabeça, isso demonstra cuidado e mantém você presente na rotina dele de forma leve.</p>
+                <p>Para a psicologia masculina, porém, o excesso de mensagens sem resposta equivalente comunica ansiedade, dependência e falta de compromissos pessoais.</p>
+                <p>Ele sente que não precisa fazer esforço nenhum para ter sua atenção, pois você já está preenchendo todo o espaço da interação sozinha.</p>
+
+                <h3>Erro 2: Tentar resolver tudo conversando</h3>
+                <p>Você percebe que a relação mudou e decide marcar um encontro ou mandar um texto longo para colocar "os pingos nos is".</p>
+                <p>Sua intenção é excelente: você busca clareza, honestidade e deseja alinhar as expectativas para salvar a conexão.</p>
+                <p>No entanto, homens sob pressão emocional tendem a se fechar ainda mais como mecanismo natural de defesa.</p>
+                <p>Quando você propõe longas discussões de relacionamento (as famosas DRs) em momentos de desgaste, ele associa sua presença a estresse e cansaço mental.</p>
+                <p>Em vez de gerar conexão, a conversa forçada faz com que ele queira escapar daquela carga de responsabilidade o quanto antes.</p>
+
+                <h3>Erro 3: Ficar disponível demais</h3>
+                <p>Ele passa três dias sem mandar notícias, mas quando finalmente envia um "oi", você responde em dois minutos com extrema simpatia.</p>
+                <p>Se ele convida você para sair na sexta-feira às dez da noite, você desmarca seus planos pessoais apenas para estar com ele.</p>
+                <p>Você pensa: "Se eu disser que estou ocupada ou demorar para responder, ele pode perder o interesse e procurar outra pessoa".</p>
+                <p>A psicologia comportamental mostra que o ser humano só valoriza profundamente aquilo que exige algum grau de investimento ou conquista.</p>
+                <p>Estar sempre totalmente disponível reduz seu valor percebido, transformando você em uma certeza confortável na vida dele, não em uma prioridade.</p>
+
+                <h3>Erro 4: Mostrar insegurança nas redes sociais</h3>
+                <p>Você começa a publicar frases motivacionais com indiretas sobre ingratidão, fotos excessivamente produzidas para gerar ciúmes ou passa a visualizar os stories dele imediatamente.</p>
+                <p>Seu objetivo subconsciente é chamar a atenção dele, provar que você está muito bem e fazê-lo se arrepender da distância.</p>
+                <p>Contudo, o comportamento reativo nas redes sociais é extremamente fácil de ler e transmite uma imagem de profunda carência emocional.</p>
+                <p>Ele percebe de imediato que todas as suas postagens são feitas sob medida para ele, o que valida o ego dele sem que ele precise se mover.</p>
+
+                <h3>Erro 5: Pedir explicações e cobrar respostas</h3>
+                <p>Você começa a mandar mensagens perguntando por que ele mudou, cobrando atenção ou exigindo saber o que ele realmente quer com você.</p>
+                <p>Você acredita que colocar o outro contra a parede fará com que ele admita os sentimentos ou mude de postura por medo de te perder.</p>
+                <p>Na prática, a cobrança gera reatância psicológica: um desejo automático de resistir à pressão e recuperar a liberdade individual.</p>
+                <p>Ele não passará a te desejar por obrigação; ele apenas sentirá que a relação perdeu a leveza original e se tornou um fardo pesado.</p>
+
+                <div class="exercise-box">
+                    <h4>Exercício Prático: O Diagnóstico da Reação</h4>
+                    <p><strong>Objetivo:</strong> Mapear os comportamentos que você teve nos últimos 15 dias para estancar os erros imediatamente.</p>
+                    <p><strong>Passo 1:</strong> Escreva em um papel quantas vezes você tomou a iniciativa de mandar mensagem ou interagir nas redes dele na última semana.</p>
+                    <p><strong>Passo 2:</strong> Escreva de forma honesta se você mudou seus planos ou deixou de sair com amigos esperando por um sinal dele.</p>
+                    <p><strong>Passo 3:</strong> Assuma o compromisso de não repetir nenhuma dessas reações automáticas a partir deste exato momento.</p>
+                </div>
+            </section>
+
+            <!-- CAPÍTULO 1 -->
+            <section id="capitulo1">
+                <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1000');"></div>
+                
+                <h2>Capítulo 1: O Poder do Silêncio Estratégico</h2>
+                
+                <p class="quote-impact">"O silêncio estratégico não serve para punir o outro, mas para devolver a ele o espaço necessário para que ele sinta a sua ausência."</p>
+
+                <p>Existe uma diferença crucial entre o silêncio de birra e o silêncio estratégico, que chamamos cientificamente de período de não contato.</p>
+                <p>O silêncio por birra é infantil, focado em punir o outro e cheio de postagens que mostram que você está ignorando de propósito.</p>
+                <p>Já o silêncio estratégico é elegante, focado no seu autocontrole e baseado na premissa de que o ser humano só valoriza o que sente que pode perder [2].</p>
+                <p>Se você está sempre presente, ele não tem a oportunidade de sentir a sua falta ou de perceber como a vida dele fica vazia sem a sua energia.</p>
+
+                <h3>O Cronograma Passo a Passo dos 7 Dias de Retirada</h3>
+                
+                <p><strong>Dia 1: A Decisão da Calma.</strong> Você não enviará nenhuma mensagem, não curtirá nada e não olhará o status dele. O foco é apenas estabilizar sua ansiedade.</p>
+                <p><strong>Dia 2: A Retirada de Presença.</strong> Se ele não te procurar, ótimo. Ocupar o tempo com leituras, trabalho ou exercícios físicos evitará que você caia na tentação de buscar contato.</p>
+                <p><strong>Dia 3: O Vazio Instalado.</strong> Geralmente é neste dia que a mente dele percebe que a sua rotina de cobrança ou presença constante foi quebrada de repente.</p>
+                <p><strong>Dia 4: O Começo da Curiosidade.</strong> Ele começará a se perguntar se você conheceu alguém novo, se está chateada ou se finalmente decidiu seguir em frente.</p>
+                <p><strong>Dia 5: A Análise das Redes.</strong> Ele provavelmente passará a observar seus perfis com mais atenção, procurando pistas sobre o seu paradeiro emocional.</p>
+                <p><strong>Dia 6: A Quebra de Certeza.</strong> Sem novidades dramáticas ou indiretas da sua parte, a certeza de que ele tinha você na palma da mão começa a balançar.</p>
+                <p><strong>Dia 7: O Novo Posicionamento.</strong> Você completa o ciclo com a mente mais clara, menos ansiosa e pronta para os próximos passos sem desespero.</p>
+
+                <h3>Como lidar com a ansiedade durante esses dias</h3>
+                <p>A ansiedade é uma energia física acumulada que precisa de canalização ativa para não se transformar em mensagens impulsivas.</p>
+                <p>Toda vez que sentir o impulso de escrever para ele, escreva o texto em um aplicativo de notas no seu celular e guarde ali por 24 horas.</p>
+                <p>Geralmente, no dia seguinte, você sentirá alívio por não ter enviado aquela mensagem em um momento de carência.</p>
+
+                <h3>E se ele mandar mensagem antes do fim dos 7 dias?</h3>
+                <p>Se ele mandar um simples "oi" ou "tudo bem?" casual, você não deve ignorá-lo com rispidez, mas sim calibrar o tempo de resposta.</p>
+                <p>Demore pelo menos algumas horas para responder, mantenha o tom educado, porém breve, sem render assuntos longos ou fazer perguntas adicionais.</p>
+
+                <div class="dialogue-container">
+                    <p class="dialogue-line"><strong>Ele:</strong> "Oi sumida, tudo bem?"</p>
+                    <p class="dialogue-line"><strong>Você (3 horas depois):</strong> "Oi! Tudo bem por aqui, e com você?"</p>
+                    <p class="dialogue-line"><strong>Ele:</strong> "Tudo bem também. O que está fazendo?"</p>
+                    <p class="dialogue-line"><strong>Você (4 horas depois):</strong> "Estou no meio de um projeto de trabalho agora, depois nos falamos!"</p>
+                </div>
+
+                <div class="exercise-box">
+                    <h4>Exercício Prático: O Diário do Foco Único</h4>
+                    <p><strong>Objetivo:</strong> Desviar o foco do celular e canalizar a energia mental para as suas próprias realizações cotidianas.</p>
+                    <p><strong>Passo 1:</strong> Escreva 3 atividades que você deixou de lado nos últimos meses (ex: academia, curso de inglês, organizar o guarda-roupa).</p>
+                    <p><strong>Passo 2:</strong> Comprometa-se a realizar pelo menos uma dessas tarefas hoje, registrando o progresso em um bloco de notas físico.</p>
+                    <p><strong>Passo 3:</strong> Toda vez que pensar nele, repita mentalmente: "Estou devolvendo o espaço que ele pediu para sentir minha falta".</p>
+                </div>
+            </section>
+
+            <!-- CAPÍTULO 2 -->
+            <section id="capitulo2">
+                <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=1000');"></div>
+                
+                <h2>Capítulo 2: O Gatilho da Saudade</h2>
+                
+                <p class="quote-impact">"Os homens não esquecem o que viveram; eles apenas guardam as memórias em gavetas mentais que só se abrem quando a pressão diminui."</p>
+
+                <p>A psicologia masculina funciona de forma muito visual e associativa quando o assunto é memória afetiva.</p>
+                <p>Enquanto as mulheres costumam processar o término conversando com amigas, os homens tendem a reprimir a dor inicialmente com distrações rápidas.</p>
+                <p>A saudade real dele só começa a surgir quando a poeira assenta e ele percebe que a sua energia alegre não faz mais parte do dia dele.</p>
+                <p>É aqui que entram as redes sociais, usadas não de forma infantil, mas como um reflexo sutil de uma vida em movimento.</p>
+
+                <h3>O que postar nas redes sociais para reativar o interesse</h3>
+                <p>Suas postagens devem transmitir movimento, leveza, novos aprendizados e, principalmente, independência emocional.</p>
+                <p>Uma foto de um livro que você está lendo em um café bonito, um ângulo discreto de uma caminhada matinal ou o registro de um reencontro com amigas.</p>
+                <p>Evite fotos extremamente sensuais ou forçadas que gritam "olhe como estou maravilhosa e solteira agora".</p>
+                <p>A sutileza é muito mais intrigante do que a exposição exagerada, pois deixa espaço para a imaginação dele trabalhar.</p>
+
+                <h3>O que NUNCA postar</h3>
+                <p>Nunca poste frases tristes sobre superação, músicas de dor de cotovelo ou registros de baladas vazias com bebidas para tentar fazer ciúmes.</p>
+                <p>Esses comportamentos mostram de imediato que você está tentando anestesiar uma dor e que continua reagindo em função dele.</p>
+
+                <h3>Como usar os Stories do Instagram e o Status do WhatsApp</h3>
+                <p>Use fotos que tenham profundidade visual e que contem uma história silenciosa sem precisar de longas explicações por escrito.</p>
+                <p>O algoritmo das redes trabalha a seu favor quando você passa a postar menos conteúdo, porém com mais qualidade estética.</p>
+                <p>Quando você diminui a frequência das postagens, o Instagram tende a mostrar seus novos Stories no início da fila dele por pura novidade.</p>
+
+                <h3>5 Exemplos Concretos de Legendas e Posts</h3>
+                <ul>
+                    <li><strong>Post 1:</strong> Foto de um café bonito com um livro aberto. Legenda: "Pausa necessária no meio de uma tarde produtiva."</li>
+                    <li><strong>Post 2:</strong> Foto de uma paisagem natural durante uma caminhada. Legenda: "Recarregando as energias para o novo ciclo."</li>
+                    <li><strong>Post 3:</strong> Foto de um detalhe de arquitetura ou exposição de arte. Legenda: "Descobrindo novos cantos favoritos por aí."</li>
+                    <li><strong>Post 4:</strong> Story mostrando apenas um belo prato de comida em um restaurante elegante, sem mostrar quem está com você. Sem legenda.</li>
+                    <li><strong>Post 5:</strong> Foto de um momento de foco no trabalho ou estudos. Legenda: "Construindo novos caminhos, um dia de cada vez."</li>
+                </ul>
+
+                <div class="exercise-box">
+                    <h4>Exercício Prático: O Detox Digital de Audiência</h4>
+                    <p><strong>Objetivo:</strong> Romper com o hábito obsessivo de monitorar quem visualizou suas postagens.</p>
+                    <p><strong>Passo 1:</strong> Poste um story leve e bonito seguindo as orientações deste capítulo.</p>
+                    <p><strong>Passo 2:</strong> Desative as notificações do Instagram pelos próximos dois dias completos.</p>
+                    <p><strong>Passo 3:</strong> Proíba-se terminantemente de abrir a lista de visualizações para ver se o nome dele está lá.</p>
+                </div>
+            </section>
+
+            <!-- CAPÍTULO 3 -->
+            <section id="capitulo3">
+                <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1484807352052-23338990c6c6?auto=format&fit=crop&q=80&w=1000');"></div>
+                
+                <h2>Capítulo 3: A Mensagem Certa na Hora Certa</h2>
+                
+                <p class="quote-impact">"O segredo da primeira mensagem não é cobrar reciprocidade, mas criar uma ponte leve que ele queira atravessar por livre vontade."</p>
+
+                <p>Depois de passar pelo período de silêncio estratégico e observar que os gatilhos da saudade começaram a surtir efeito, chega o momento de agir.</p>
+                <p>A abordagem inicial deve ser totalmente desprovida de cobranças históricas ou de menções ao afastamento passado.</p>
+                <p>Seu objetivo é testar a receptividade dele de forma segura, mantendo sua postura elegante e sem demonstrar ansiedade.</p>
+                <p>Existem três caminhos testados que geram curiosidade imediata na mente masculina sem fazer você parecer desesperada.</p>
+
+                <h3>Tipo 1: A Mensagem de Contexto Natural</h3>
+                <p>Esta abordagem utiliza uma lembrança agradável, um assunto comum ou uma recomendação útil que faça sentido na história de vocês.</p>
+                <div class="script-box">
+                    <span class="script-tag">Opção A</span>
+                    "Oi! Lembrei de você hoje porque passei perto daquela livraria onde fomos. Eles finalmente abriram o novo café que você queria conhecer."
+                </div>
+                <div class="script-box">
+                    <span class="script-tag">Opção B</span>
+                    "Oi! Estava organizando uns arquivos de trabalho e encontrei aquela planilha de planejamento que você me ajudou a estruturar. Salvou meu dia de novo!"
+                </div>
+                <div class="script-box">
+                    <span class="script-tag">Opção C</span>
+                    "Oi! Acabei de ouvir aquela banda que você me indicou no ano passado. O álbum novo deles está excelente, você já escutou?"
+                </div>
+
+                <h3>Tipo 2: A Mensagem de Curiosidade</h3>
+                <p>A mensagem de curiosidade desperta a necessidade biológica masculina de resolver problemas ou dar opiniões especializadas sobre um tema.</p>
+                <div class="script-box">
+                    <span class="script-tag">Opção A</span>
+                    "Oi! Lembrei que você conhece muito sobre roteiros de viagem para o Sul. Qual era mesmo o nome daquela vinícola pequena que você recomendou?"
+                </div>
+                <div class="script-box">
+                    <span class="script-tag">Opção B</span>
+                    "Oi! Preciso de uma indicação rápida: você lembra o nome daquele profissional que arrumou seu computador no mês passado?"
+                </div>
+                <div class="script-box">
+                    <span class="script-tag">Opção C</span>
+                    "Oi! Uma amiga está querendo comprar um modelo de carro igual ao seu. Você ainda acha que o consumo dele vale a pena para o dia a dia?"
+                </div>
+
+                <h3>Tipo 3: A Mensagem de Leveza</h3>
+                <p>Focada em quebrar o gelo com humor refinado ou com uma lembrança leve que traga um sorriso imediato ao rosto dele.</p>
+                <div class="script-box">
+                    <span class="script-tag">Opção A</span>
+                    "Oi! Vi um cachorro idêntico ao seu tentando roubar um pão na padaria hoje e foi impossível não lembrar de você rindo disso."
+                </div>
+                <div class="script-box">
+                    <span class="script-tag">Opção B</span>
+                    "Oi! Acabei de ver um meme sobre pessoas que não tomam café antes das 10 da manhã e lembrei da sua cara de sono todos os dias."
+                </div>
+                <div class="script-box">
+                    <span class="script-tag">Opção C</span>
+                    "Oi! Passou um filme clássico na TV agora e lembrei das nossas discussões intermináveis sobre aquele final confuso."
+                </div>
+
+                <h3>Como calibrar o ritmo após a primeira resposta</h3>
+                <p>Se ele responder de forma empolgada e rápida, resista à tentação de emendar uma conversa de três horas seguidas.</p>
+                <p>Mantenha o equilíbrio: responda com a metade do tamanho do texto dele e demore um pouco mais de tempo para enviar as réplicas.</p>
+                <p>Se a resposta dele for excessivamente curta ou fria, simplesmente encerre a conversa de forma amigável e retome o seu silêncio.</p>
+
+                <div class="exercise-box">
+                    <h4>Exercício Prático: O Filtro da Mensagem Ideal</h4>
+                    <p><strong>Objetivo:</strong> Escolher a melhor abordagem para o perfil dele sem cometer erros de tom.</p>
+                    <p><strong>Passo 1:</strong> Analise as 9 opções apresentadas acima e selecione apenas uma que combine verdadeiramente com o histórico de vocês.</p>
+                    <p><strong>Passo 2:</strong> Escreva a mensagem em um rascunho e leia em voz alta para garantir que ela soa natural, sem tom de drama ou mágoa.</p>
+                    <p><strong>Passo 3:</strong> Aguarde o momento do dia em que você estiver mais ocupada com suas próprias tarefas para enviar, diminuindo a ansiedade da espera.</p>
+                </div>
+            </section>
+
+            <!-- CAPÍTULO 4 -->
+            <section id="capitulo4">
+                <div class="image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=1000');"></div>
+                
+                <h2>Capítulo 4: O Primeiro Contato Presencial</h2>
+                
+                <p class="quote-impact">"O reencontro presencial não é o palco para discutir o passado, mas o espaço para criar uma nova impressão de leveza e mistério."</p>
+
+                <p>Quando a conversa digital estiver fluindo de forma equilibrada e prazerosa, é hora de trazer a conexão para o mundo físico real.</p>
+                <p>Proponha um encontro rápido e casual, evitando termos pesados como "precisamos nos ver para conversar sério".</p>
+                <p>Um café rápido no meio da tarde de um sábado ou um almoço casual em um dia útil são excelentes escolhas por terem uma hora exata para terminar.</p>
